@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/isatimur/scoresheet-md/main/schema/scoresheet-md.schema.json",
+  "title": "Scoresheet",
+  "description": "One score sheet: a type, a title and the game data. Totals and standings are computed by the engine.",
+  "type": "object",
+  "required": ["type", "title"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "type": { "enum": ["grid", "golf", "bracket", "league", "frames", "tally"], "description": "grid: players by rounds. golf: holes, par, nines. bracket: 4, 8 or 16 knockout. league: standings from results. frames: ten-pin bowling. tally: marks in groups of five." },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120, "description": "The headline of the sheet." },
+    "kicker": { "type": "string", "maxLength": 60, "description": "A short label above the title, such as a venue or a night." },
+    "footer": { "type": "string", "maxLength": 140, "description": "One line at the bottom, such as the house rules." },
+    "theme": { "enum": ["clubhouse", "arcade", "chalk", "broadcast", "parchment"] },
+    "paper": { "enum": ["a4", "letter", "pocket"], "description": "Default a4. pocket is one A6 card." },
+    "orientation": { "enum": ["portrait", "landscape"], "description": "Default portrait; bracket and frames default to landscape." },
+    "copies": { "enum": [1, 2, 4], "description": "Copies of the sheet on one A4 or Letter page, with cut lines. Pocket is always 1." },
+    "lang": { "type": "string", "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$", "description": "Language tag. Arabic, Hebrew, Persian and Urdu print right to left." },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Replace words on the sheet, for example {\"total\": \"Summe\"}.",
+      "properties": {
+        "round": { "type": "string", "maxLength": 24 },
+        "player": { "type": "string", "maxLength": 24 },
+        "team": { "type": "string", "maxLength": 24 },
+        "total": { "type": "string", "maxLength": 24 },
+        "tot": { "type": "string", "maxLength": 24 },
+        "hole": { "type": "string", "maxLength": 24 },
+        "par": { "type": "string", "maxLength": 24 },
+        "out": { "type": "string", "maxLength": 24 },
+        "in": { "type": "string", "maxLength": 24 },
+        "toPar": { "type": "string", "maxLength": 24 },
+        "pos": { "type": "string", "maxLength": 24 },
+        "played": { "type": "string", "maxLength": 24 },
+        "won": { "type": "string", "maxLength": 24 },
+        "drawn": { "type": "string", "maxLength": 24 },
+        "lost": { "type": "string", "maxLength": 24 },
+        "for": { "type": "string", "maxLength": 24 },
+        "against": { "type": "string", "maxLength": 24 },
+        "diff": { "type": "string", "maxLength": 24 },
+        "points": { "type": "string", "maxLength": 24 },
+        "champion": { "type": "string", "maxLength": 24 },
+        "tally": { "type": "string", "maxLength": 24 },
+        "frame": { "type": "string", "maxLength": 24 },
+        "final": { "type": "string", "maxLength": 24 },
+        "semifinals": { "type": "string", "maxLength": 24 },
+        "quarterfinals": { "type": "string", "maxLength": 24 },
+        "roundOf16": { "type": "string", "maxLength": 24 },
+        "roundN": { "type": "string", "maxLength": 24 },
+        "bye": { "type": "string", "maxLength": 24 }
+      }
+    },
+    "players": {
+      "description": "Names, or a number for blank name boxes. Up to 10 for grid and tally, 8 for golf and frames.",
+      "oneOf": [
+        { "type": "integer", "minimum": 1, "maximum": 10 },
+        { "type": "array", "minItems": 1, "maxItems": 10, "items": { "type": "string", "maxLength": 40 } }
+      ]
+    },
+    "rounds": {
+      "description": "grid: a number of rounds, or a list of round names or {name, max} objects.",
+      "oneOf": [
+        { "type": "integer", "minimum": 1, "maximum": 30 },
+        {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 30,
+          "items": {
+            "oneOf": [
+              { "type": "string" },
+              { "type": "object", "required": ["name"], "additionalProperties": false, "properties": { "name": { "type": "string" }, "max": { "type": "number", "exclusiveMinimum": 0 } } }
+            ]
+          }
+        }
+      ]
+    },
+    "scores": {
+      "type": "array",
+      "description": "grid and golf: one list of scores per player. Use null for a blank cell.",
+      "items": { "type": "array", "items": { "type": ["number", "null"] } }
+    },
+    "totals": {
+      "type": "array",
+      "description": "Optional totals you expect. validate fails when they do not match the engine's sums.",
+      "items": { "type": ["number", "null"] }
+    },
+    "lowWins": { "type": "boolean", "description": "grid: the lowest total leads." },
+    "holes": { "enum": [9, 18], "description": "golf: number of holes." },
+    "par": { "type": "array", "minItems": 9, "maxItems": 18, "items": { "type": "integer", "minimum": 1, "maximum": 8 }, "description": "golf: par for each hole." },
+    "size": { "enum": [4, 8, 16], "description": "bracket: number of slots. Needed when entrants is not 4, 8 or 16 names." },
+    "entrants": { "type": "array", "maxItems": 16, "items": { "type": "string", "maxLength": 40 }, "description": "bracket: names in draw order. Slots 1 and 2 meet first, then 3 and 4." },
+    "results": {
+      "type": "array",
+      "description": "bracket: rounds of [score, score] pairs (null when not played). league: a list of {home, away, score}.",
+      "items": {
+        "oneOf": [
+          { "type": "array", "items": { "oneOf": [{ "type": "null" }, { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 0 } }] } },
+          {
+            "type": "object",
+            "required": ["home", "away", "score"],
+            "additionalProperties": false,
+            "properties": {
+              "home": { "type": "string" },
+              "away": { "type": "string" },
+              "score": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 0 } }
+            }
+          }
+        ]
+      }
+    },
+    "champion": { "type": "string", "description": "bracket: the winner you expect. validate fails when the results give someone else." },
+    "teams": {
+      "description": "league: team or player names, or a number of blank rows.",
+      "oneOf": [
+        { "type": "integer", "minimum": 2, "maximum": 16 },
+        { "type": "array", "minItems": 2, "maxItems": 16, "items": { "type": "string", "minLength": 1, "maxLength": 40 } }
+      ]
+    },
+    "points": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "league: points for a win, draw and loss. Default 3, 1, 0.",
+      "properties": { "win": { "type": "number" }, "draw": { "type": "number" }, "loss": { "type": "number" } }
+    },
+    "rolls": {
+      "type": "array",
+      "description": "frames: one flat list of rolls per player, in the order bowled. Pins knocked down, 0 to 10.",
+      "items": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 10 } }
+    },
+    "categories": { "type": "array", "minItems": 1, "maxItems": 6, "items": { "type": "string", "maxLength": 40 }, "description": "tally: column names." },
+    "tallies": {
+      "type": "array",
+      "description": "tally: one list of counts per player, one count per category.",
+      "items": { "type": "array", "items": { "type": ["integer", "null"], "minimum": 0, "maximum": 60 } }
+    }
+  },
+  "allOf": [
+    { "if": { "properties": { "type": { "const": "grid" } } }, "then": { "required": ["players", "rounds"] } },
+    { "if": { "properties": { "type": { "const": "golf" } } }, "then": { "required": ["players"] } },
+    { "if": { "properties": { "type": { "const": "league" } } }, "then": { "required": ["teams"] } },
+    { "if": { "properties": { "type": { "const": "frames" } } }, "then": { "required": ["players"] } },
+    { "if": { "properties": { "type": { "const": "tally" } } }, "then": { "required": ["players"] } },
+    { "if": { "properties": { "type": { "const": "bracket" } } }, "then": { "anyOf": [{ "required": ["entrants"] }, { "required": ["size"] }] } }
+  ]
+}

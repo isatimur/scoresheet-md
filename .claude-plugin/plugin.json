@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "scoresheet-md",
+  "displayName": "Scoresheet",
+  "version": "0.1.0",
+  "description": "Turn a short JSON file into printable score sheets for any game. Grid, golf, bracket, league, bowling and tally sheets, print-ready, with five themes. Install: /plugin marketplace add isatimur/scoresheet-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/scoresheet-md/",
+  "repository": "https://github.com/isatimur/scoresheet-md",
+  "license": "MIT",
+  "keywords": ["scoresheet", "games", "print", "pdf", "agent-skill", "claude-code", "claude-skill"]
+}

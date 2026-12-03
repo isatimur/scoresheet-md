@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scoresheet · Turn a short JSON file into printable score sheets for any game.</title>
+<meta name="description" content="Turn a short JSON file into printable score sheets for any game. Grid scoring, golf cards, brackets, league tables, bowling frames and tallies. An open-source agent skill and zero-dependency Node CLI.">
+<link rel="canonical" href="https://isatimur.github.io/scoresheet-md/">
+<meta name="theme-color" content="#f2f5ea">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scoresheet">
+<meta property="og:description" content="Turn a short JSON file into printable score sheets for any game.">
+<meta property="og:url" content="https://isatimur.github.io/scoresheet-md/">
+<meta property="og:image" content="https://isatimur.github.io/scoresheet-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Scoresheet: Turn a short JSON file into printable score sheets for any game.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="scoresheet-md home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#0c1a14"/><path d="M17 15v34M27 15v34M37 15v34M47 15v34" stroke="#cdf53d" stroke-width="5.5" stroke-linecap="round"/><path d="M9 41L55 22" stroke="#ff4b2b" stroke-width="5.5" stroke-linecap="round"/></svg>
+      scoresheet-md
+    </a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/isatimur/scoresheet-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Open-source agent skill</p>
+        <h1>Turn a short JSON file into <mark>printable score sheets</mark> for any game.</h1>
+        <p class="lede">Tell your coding agent about the game. It writes a small file, the engine adds up the scores, and you print a sheet that looks the part.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="https://github.com/isatimur/scoresheet-md">Read the source</a>
+        </div>
+        <p class="one-liner"><code>npx skills add isatimur/scoresheet-md</code></p>
+      </div>
+      <div class="fan">
+        <a class="fan-a" href="examples/mini-golf-clubhouse.html"><img src="shots/ex-mini-golf.jpg" width="1191" height="1684" alt="A golf scorecard in the clubhouse theme: ivory card, green headings, front and back nine for four players"></a>
+        <a class="fan-b" href="examples/pub-quiz-chalk.html"><img src="shots/ex-pub-quiz.jpg" width="1191" height="1684" alt="A pub quiz score sheet in the chalk theme: round names down the side and five team columns on a slate board"></a>
+        <a class="fan-c" href="examples/family-card-night-parchment.html"><img src="shots/ex-family-card-night.jpg" width="1191" height="1684" alt="A family card night score grid in the parchment theme: four players, eight rounds, totals in oxblood ink"></a>
+        <a class="fan-d" href="examples/office-ping-pong-broadcast.html"><img src="shots/ex-office-ping-pong.jpg" width="1684" height="1191" alt="An eight-player ping-pong knockout bracket in the broadcast theme, with the champion on the right"></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" aria-label="Sheet types">
+    <ul class="wrap">
+      <li>Grid</li><li>Golf</li><li>Bracket</li><li>League</li><li>Frames</li><li>Tally</li>
+    </ul>
+  </div>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title" class="steps-head">From idea to paper in three steps.</h2>
+      <ol class="steps">
+        <li class="step">
+          <h3>Tell the agent</h3>
+          <p class="ask">“Make a sheet for our office ping-pong cup. Eight players, knockout.”</p>
+          <p>It asks for what is missing: names, paper size, how many copies. It never invents a score.</p>
+        </li>
+        <li class="step">
+          <h3>It writes a short file</h3>
+<pre><code>{
+  "type": "bracket",
+  "title": "Ping-Pong Cup",
+  "entrants": ["Priya", "Marcus", "Elena", "Sam", "Joon", "Dana", "Luis", "Hana"],
+  "results": [
+    [[11, 7], [9, 11], [11, 4], [8, 11]],
+    [[11, 9], [7, 11]],
+    [[11, 8]]
+  ],
+  "champion": "Priya",
+  "theme": "broadcast"
+}</code></pre>
+          <p>The engine checks it. A wrong total or a level knockout match is an error with a fix.</p>
+        </li>
+        <li class="step">
+          <h3>Print it</h3>
+          <a href="examples/office-ping-pong-broadcast.html"><img src="shots/ex-office-ping-pong.jpg" width="1684" height="1191" loading="lazy" alt="The finished ping-pong bracket in the broadcast theme"></a>
+          <p>Winners move on by themselves. One HTML page, sized for A4, Letter or a pocket card.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="themes" class="band-dark" aria-labelledby="themes-title">
+    <div class="wrap">
+      <h2 id="themes-title">One sheet, five looks.</h2>
+      <p class="section-lede">The same league table in every theme. Each has its own type and layout, not just a new colour. Open one to see the page itself.</p>
+      <ul class="themes">
+        <li>
+          <figure>
+            <a href="examples/board-game-league-clubhouse.html"><img src="shots/theme-clubhouse.jpg" width="1191" height="1684" loading="lazy" alt="League table in the clubhouse theme: ivory card, racing green header, brass rules"></a>
+            <figcaption><b>clubhouse</b>Country-club classic. Ivory, racing green and brass.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <a href="examples/board-game-league-arcade.html"><img src="shots/theme-arcade.jpg" width="1191" height="1684" loading="lazy" alt="League table in the arcade theme: midnight violet, cyan lines, a magenta leader row"></a>
+            <figcaption><b>arcade</b>Neon cabinet. A high-score screen on paper.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <a href="examples/board-game-league-chalk.html"><img src="shots/theme-chalk.jpg" width="1191" height="1684" loading="lazy" alt="League table in the chalk theme: slate board in an oak frame, yellow chalk leader"></a>
+            <figcaption><b>chalk</b>Pub quiz blackboard in an oak frame.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <a href="examples/board-game-league-broadcast.html"><img src="shots/theme-broadcast.jpg" width="1191" height="1684" loading="lazy" alt="League table in the broadcast theme: navy header with a slanted edge, red leader row, heavy italic numbers"></a>
+            <figcaption><b>broadcast</b>Sports TV graphics. Navy, red, heavy italics.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <a href="examples/board-game-league-parchment.html"><img src="shots/theme-parchment.jpg" width="1191" height="1684" loading="lazy" alt="League table in the parchment theme: aged vellum, oxblood ink, a double rule"></a>
+            <figcaption><b>parchment</b>Tabletop ledger on aged vellum.</figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="examples" aria-labelledby="examples-title">
+    <div class="wrap">
+      <h2 id="examples-title">Six kinds of sheet.</h2>
+      <p class="section-lede">Blank or prefilled. Every example is invented, and every picture is real output from the engine.</p>
+      <ul class="kinds">
+        <li><a href="examples/family-card-night-parchment.html"><div class="thumb"><img src="shots/ex-family-card-night.jpg" width="1191" height="1684" loading="lazy" alt="Family Card Night: a grid of four players and eight rounds with totals"></div><h3>Family Card Night</h3><p class="kind">Grid · lowest score leads</p></a></li>
+        <li><a href="examples/pub-quiz-chalk.html"><div class="thumb"><img src="shots/ex-pub-quiz.jpg" width="1191" height="1684" loading="lazy" alt="Pub quiz team scores: six rounds out of ten for five teams"></div><h3>Pub quiz</h3><p class="kind">Grid · points out of ten</p></a></li>
+        <li><a href="examples/quiz-handout-chalk.html"><div class="thumb"><img src="shots/ex-quiz-handout.jpg" width="1191" height="1684" loading="lazy" alt="A blank quiz handout printed twice on one A4 page with a dashed cut line"></div><h3>Quiz handout</h3><p class="kind">Blank · two to a page</p></a></li>
+        <li><a href="examples/mini-golf-clubhouse.html"><div class="thumb"><img src="shots/ex-mini-golf.jpg" width="1191" height="1684" loading="lazy" alt="Mini golf scorecard: par, front nine, back nine and the score against par"></div><h3>Mini golf</h3><p class="kind">Golf · 18 holes</p></a></li>
+        <li><a href="examples/office-ping-pong-broadcast.html"><div class="thumb"><img src="shots/ex-office-ping-pong.jpg" width="1684" height="1191" loading="lazy" alt="Office ping-pong cup: an eight-player knockout bracket with a champion"></div><h3>Ping-pong cup</h3><p class="kind">Bracket · 8 players</p></a></li>
+        <li><a href="examples/board-game-league-arcade.html"><div class="thumb"><img src="shots/ex-board-game-league.jpg" width="1191" height="1684" loading="lazy" alt="Board game league table sorted by points"></div><h3>Board game league</h3><p class="kind">League · points table</p></a></li>
+        <li><a href="examples/bowling-night-broadcast.html"><div class="thumb"><img src="shots/ex-bowling-night.jpg" width="1684" height="1191" loading="lazy" alt="Bowling score sheet: ten frames with strikes, spares and running totals"></div><h3>Bowling night</h3><p class="kind">Frames · strikes and spares</p></a></li>
+        <li><a href="examples/buzzer-tally-arcade.html"><div class="thumb"><img src="shots/ex-buzzer-tally.jpg" width="1191" height="1684" loading="lazy" alt="Buzzer night tally sheet: marks in groups of five for four players"></div><h3>Buzzer tally</h3><p class="kind">Tally · groups of five</p></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="install" class="band-dark" aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Install.</h2>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/scoresheet-md
+/plugin install scoresheet-md@scoresheet-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre><code>npx skills add isatimur/scoresheet-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre><code>npx github:isatimur/scoresheet-md render sheet.json --out sheet.html</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <a class="wordmark" href="./">scoresheet-md</a>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/scoresheet-md">Source on GitHub</a>.</p>
+    <h2>More agent skills</h2>
+    <p><a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/scoresheet-md/main/schema/scoresheet-md.schema.json",
+  "type": "grid",
+  "kicker": "The Gilded Heron · Quiz night",
+  "title": "Team Scores",
+  "players": ["Quizzly Bears", "Pie Hards", "Know-It-Owls", "Fact Fiends", "The Ringers"],
+  "rounds": [
+    { "name": "General knowledge", "max": 10 },
+    { "name": "Geography", "max": 10 },
+    { "name": "Music", "max": 10 },
+    { "name": "Film and TV", "max": 10 },
+    { "name": "Picture round", "max": 10 },
+    { "name": "Sport", "max": 10 }
+  ],
+  "scores": [
+    [7, 6, 8, 5, 9, 4],
+    [8, 9, 5, 7, 6, 8],
+    [6, 7, 9, 8, 7, 5],
+    [5, 4, 6, 9, 8, 6],
+    [9, 8, 7, 6, 5, 9]
+  ],
+  "footer": "Ten points a round · tie-break: closest to the pin",
+  "theme": "chalk",
+  "lang": "en"
+}

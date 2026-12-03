@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>scoresheet-md</title>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0c1a14"/>
+  <path d="M17 15v34M27 15v34M37 15v34M47 15v34" stroke="#cdf53d" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M9 41L55 22" stroke="#ff4b2b" stroke-width="5.5" stroke-linecap="round"/>
+</svg>

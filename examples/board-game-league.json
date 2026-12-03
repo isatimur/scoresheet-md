@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/scoresheet-md/main/schema/scoresheet-md.schema.json",
+  "type": "league",
+  "kicker": "Season 3 · Thursday nights",
+  "title": "Board Game League",
+  "teams": ["Odile", "Rafael", "Mina", "Gus", "Tamsin", "Ivo"],
+  "results": [
+    { "home": "Odile", "away": "Rafael", "score": [8, 5] },
+    { "home": "Mina", "away": "Gus", "score": [6, 6] },
+    { "home": "Tamsin", "away": "Ivo", "score": [9, 4] },
+    { "home": "Odile", "away": "Mina", "score": [7, 7] },
+    { "home": "Rafael", "away": "Tamsin", "score": [5, 8] },
+    { "home": "Gus", "away": "Ivo", "score": [10, 3] },
+    { "home": "Odile", "away": "Gus", "score": [6, 9] },
+    { "home": "Mina", "away": "Tamsin", "score": [4, 7] },
+    { "home": "Rafael", "away": "Ivo", "score": [8, 6] }
+  ],
+  "points": { "win": 3, "draw": 1, "loss": 0 },
+  "footer": "Three points for a win, one for a draw · scores are victory points",
+  "theme": "arcade",
+  "lang": "en"
+}

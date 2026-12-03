@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/scoresheet-md/main/schema/scoresheet-md.schema.json",
+  "type": "tally",
+  "kicker": "Buzzer round",
+  "title": "Buzzer Night Tally",
+  "players": ["Wren", "Felix", "Anouk", "Sol"],
+  "categories": ["Correct", "Bonus"],
+  "tallies": [
+    [7, 2],
+    [12, 3],
+    [9, 0],
+    [5, 4]
+  ],
+  "footer": "Make a mark for every point · cross four for the fifth",
+  "theme": "arcade",
+  "lang": "en"
+}

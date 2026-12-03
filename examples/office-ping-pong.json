@@ -1,0 +1,16 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/scoresheet-md/main/schema/scoresheet-md.schema.json",
+  "type": "bracket",
+  "kicker": "Third floor · Lunchtime league",
+  "title": "Ping-Pong Cup",
+  "entrants": ["Priya", "Marcus", "Elena", "Sam", "Joon", "Dana", "Luis", "Hana"],
+  "results": [
+    [[11, 7], [9, 11], [11, 4], [8, 11]],
+    [[11, 9], [7, 11]],
+    [[11, 8]]
+  ],
+  "champion": "Priya",
+  "footer": "First to 11, win by 2 · play by Friday",
+  "theme": "broadcast",
+  "lang": "en"
+}

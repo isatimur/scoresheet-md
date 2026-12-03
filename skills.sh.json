@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Scoresheet",
+      "description": "Turn a short JSON file into printable score sheets for any game.",
+      "skills": ["scoresheet-md"]
+    }
+  ]
+}

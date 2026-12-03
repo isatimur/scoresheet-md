@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/scoresheet-md/main/schema/scoresheet-md.schema.json",
+  "type": "golf",
+  "kicker": "Pebble Cove Adventure Golf",
+  "title": "Saturday Scorecard",
+  "players": ["Ada", "Ben", "Cleo", "Dev"],
+  "holes": 18,
+  "par": [2, 3, 2, 3, 2, 2, 3, 2, 3, 2, 3, 2, 2, 3, 2, 3, 2, 3],
+  "scores": [
+    [2, 3, 3, 4, 2, 2, 3, 3, 3, 2, 3, 2, 3, 3, 2, 4, 2, 3],
+    [3, 3, 2, 3, 3, 2, 4, 2, 4, 3, 3, 3, 2, 3, 3, 3, 3, 4],
+    [2, 2, 2, 3, 2, 3, 3, 2, 3, 2, 2, 2, 3, 3, 2, 3, 2, 2],
+    [4, 3, 3, 4, 3, 3, 5, 3, 4, 3, 4, 3, 3, 4, 3, 4, 3, 5]
+  ],
+  "footer": "Lowest total wins · hole 7 is the windmill",
+  "theme": "clubhouse",
+  "lang": "en"
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/scoresheet-md/main/schema/scoresheet-md.schema.json",
+  "type": "grid",
+  "kicker": "The Gilded Heron · Quiz night",
+  "title": "Score Sheet",
+  "players": 6,
+  "rounds": [
+    { "name": "General knowledge", "max": 10 },
+    { "name": "Geography", "max": 10 },
+    { "name": "Music", "max": 10 },
+    { "name": "Film and TV", "max": 10 },
+    { "name": "Picture round", "max": 10 },
+    { "name": "Sport", "max": 10 }
+  ],
+  "footer": "Write your team name at the top of a column",
+  "copies": 2,
+  "theme": "chalk",
+  "lang": "en"
+}

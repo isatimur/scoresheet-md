@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "scoresheet-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Turn a short JSON file into printable score sheets for any game. Install via /plugin marketplace add isatimur/scoresheet-md or npx skills add isatimur/scoresheet-md.",
+  "plugins": [
+    {
+      "name": "scoresheet-md",
+      "source": "./",
+      "description": "scoresheet-md skill: a game → JSON → validate → theme previews → one print-ready score sheet.",
+      "homepage": "https://isatimur.github.io/scoresheet-md/",
+      "license": "MIT",
+      "keywords": ["scoresheet", "games", "print", "pdf", "agent-skill"]
+    }
+  ]
+}
