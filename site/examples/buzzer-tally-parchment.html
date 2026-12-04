@@ -34,7 +34,7 @@ body{background:#d8d8d3;min-height:100vh;display:flex;flex-wrap:wrap;gap:40px;ju
 .sx td:empty::before{content:"\200b"}
 .sx .nm{overflow-wrap:anywhere}
 .sx thead .nm{overflow-wrap:break-word}
-.sx-grid.dense thead .nm{font-size:.8em;letter-spacing:0}
+.sx-grid.dense thead .nm{font-size:calc(.8em*var(--fit,1));letter-spacing:0}
 .sx thead th{background:var(--hbg);color:var(--hfg);font-family:var(--fh);font-weight:700;font-size:.82em;line-height:1.1}
 .sx tbody th,.sx tfoot th{background:var(--rbg);color:var(--rfg);text-align:start;font-family:var(--fb);font-weight:600;padding-inline:.5em}
 .sx thead th.corner{text-align:start;padding-inline:.5em}
