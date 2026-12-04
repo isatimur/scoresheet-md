@@ -5,6 +5,12 @@ import { esc, fmt, fmtSigned, labelsFor } from './text.mjs';
 import { gridCompute, golfCompute, bracketCompute, leagueCompute, bowlingCompute, tallyCompute } from './compute.mjs';
 
 const name = (s) => `<span class="nm" dir="auto">${esc(s)}</span>`;
+/** Column-header name. A long unbreakable word shrinks (--fit) so it fits its column instead of splitting mid-word. */
+const colName = (s) => {
+  const longest = Math.max(1, ...String(s).split(/[\s\-‐‑–—/]+/).map((w) => [...w].length));
+  const fit = longest > 5 ? Math.max(0.6, 5.5 / longest) : 1;
+  return `<span class="nm" dir="auto"${fit < 1 ? ` style="--fit:${fit.toFixed(2)}"` : ''}>${esc(s)}</span>`;
+};
 const cell = (v, cls = '') => `<td${cls ? ` class="${cls}"` : ''}>${v === null || v === undefined ? '' : typeof v === 'number' ? fmt(v) : v}</td>`;
 const th = (inner, attrs = '') => `<th${attrs ? ' ' + attrs : ''}>${inner}</th>`;
 
@@ -16,7 +22,7 @@ function grid(doc) {
   const cols = g.players.length;
   const out = [`<table class="sx sx-grid${named ? ' sx-named' : ''}${cols >= 5 ? ' dense' : ''}${g.players.some((p) => !p) ? ' writein' : ''}" style="--rows:${g.rounds.length + 2};--cols:${cols}">`];
   out.push(`<colgroup><col class="c-label">${g.players.map(() => '<col>').join('')}</colgroup>`);
-  out.push(`<thead><tr>${th(esc(L.round), 'scope="col" class="corner"')}${g.players.map((p, i) => th(name(p), `scope="col"${g.leaders.includes(i) ? ' class="lead"' : ''}`)).join('')}</tr></thead>`);
+  out.push(`<thead><tr>${th(esc(L.round), 'scope="col" class="corner"')}${g.players.map((p, i) => th(colName(p), `scope="col"${g.leaders.includes(i) ? ' class="lead"' : ''}`)).join('')}</tr></thead>`);
   out.push('<tbody>');
   g.rounds.forEach((r, ri) => {
     const label = r.name ? `<span class="rn" dir="auto">${esc(r.name)}</span>${r.max !== null ? `<small class="mx">/ ${fmt(r.max)}</small>` : ''}` : String(ri + 1);
